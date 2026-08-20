@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>창고지기 | AI 구매요청 도우미</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">📦 창고지기</a>
+    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">대시보드</a>
+      <a href="inventory.html">입출고 관리</a>
+      <a href="ai-assist.html">AI 구매요청</a>
+      <a href="about.html">서비스 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1 class="page-title">AI 구매요청 도우미</h1>
+    <p class="page-desc">재고부족 품목을 선택하면 Claude가 담당자에게 보낼 구매요청 이메일 초안을 작성해드립니다. 내용을 검토한 뒤 발송하세요.</p>
+
+    <div class="card">
+      <h2>구매요청 초안 생성</h2>
+      <form id="ai-form">
+        <div class="form-row">
+          <div>
+            <label for="ai-item">재고부족 품목 *</label>
+            <select id="ai-item" required>
+              <option value="">품목을 선택하세요</option>
+            </select>
+          </div>
+          <div>
+            <label for="ai-manager">담당자명</label>
+            <input type="text" id="ai-manager" placeholder="예: 홍길동 과장 (선택)" />
+          </div>
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <div>
+            <label for="ai-note">추가 메모 (선택)</label>
+            <textarea id="ai-note" placeholder="예: 다음 주 대량 출고 예정이라 시급합니다"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn" id="ai-submit-btn">
+          <span id="ai-btn-label">AI 초안 생성</span>
+        </button>
+        <div id="ai-form-notice"></div>
+      </form>
+    </div>
+
+    <div class="card hidden" id="ai-result-card">
+      <h2>생성된 메일 초안</h2>
+      <div class="form-row" style="grid-template-columns: 1fr;">
+        <div>
+          <label for="ai-subject">제목</label>
+          <input type="text" id="ai-subject" />
+        </div>
+      </div>
+      <div class="form-row" style="grid-template-columns: 1fr;">
+        <div>
+          <label for="ai-body">본문</label>
+          <textarea id="ai-body" style="min-height: 180px;"></textarea>
+        </div>
+      </div>
+      <div class="form-row" style="grid-template-columns: 1fr;">
+        <div>
+          <label for="ai-to">수신자 이메일</label>
+          <input type="email" id="ai-to" placeholder="manager@example.com" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="ai-send-btn">메일 발송</button>
+      <div id="ai-send-notice"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">창고지기 · AI 활용 학습 과제 제출용 서비스</div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/ai-assist.js"></script>
+</body>
+</html>

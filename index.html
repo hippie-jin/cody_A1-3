@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>창고지기 | 대시보드</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">📦 창고지기</a>
+    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">대시보드</a>
+      <a href="inventory.html">입출고 관리</a>
+      <a href="ai-assist.html">AI 구매요청</a>
+      <a href="about.html">서비스 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1 class="page-title">대시보드</h1>
+    <p class="page-desc">전체 품목의 재고 현황과 재고부족 품목을 한눈에 확인하세요.</p>
+
+    <div id="low-stock-banner"></div>
+
+    <div class="grid grid-3" id="summary-cards">
+      <div class="stat-card">
+        <div class="label">등록 품목 수</div>
+        <div class="value" id="stat-total-items">0</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="label">재고부족 품목</div>
+        <div class="value" id="stat-low-items">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">누적 입출고 기록</div>
+        <div class="value" id="stat-total-logs">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>품목별 재고 현황</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>품목명</th>
+              <th>현재 재고</th>
+              <th>안전재고</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="item-table-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="item-empty">
+        등록된 품목이 없습니다. <a href="inventory.html">입출고 관리</a>에서 품목을 먼저 등록해주세요.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>최근 입출고 기록</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>일시</th>
+              <th>품목</th>
+              <th>구분</th>
+              <th>수량</th>
+              <th>메모</th>
+            </tr>
+          </thead>
+          <tbody id="recent-log-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="log-empty">최근 입출고 기록이 없습니다.</div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">창고지기 · AI 활용 학습 과제 제출용 서비스</div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

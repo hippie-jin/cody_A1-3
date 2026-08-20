@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>창고지기 | 입출고 관리</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">📦 창고지기</a>
+    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">대시보드</a>
+      <a href="inventory.html">입출고 관리</a>
+      <a href="ai-assist.html">AI 구매요청</a>
+      <a href="about.html">서비스 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1 class="page-title">입출고 관리</h1>
+    <p class="page-desc">품목을 등록하고 안전재고를 설정한 뒤, 입고/출고를 기록하세요. 출고 후 재고가 안전재고 이하로 떨어지면 담당자 이메일로 자동 알림이 발송됩니다.</p>
+
+    <div class="card">
+      <h2>1. 품목 등록 &amp; 안전재고 설정</h2>
+      <form id="item-form">
+        <div class="form-row">
+          <div>
+            <label for="item-name">품목명 *</label>
+            <input type="text" id="item-name" placeholder="예: A4 복사용지" required />
+          </div>
+          <div>
+            <label for="item-qty">초기 재고수량 *</label>
+            <input type="number" id="item-qty" min="0" value="0" required />
+          </div>
+          <div>
+            <label for="item-threshold">안전재고(임계값) *</label>
+            <input type="number" id="item-threshold" min="0" value="0" required />
+          </div>
+        </div>
+        <button type="submit" class="btn">품목 등록</button>
+        <div id="item-form-notice"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>2. 입고 / 출고 등록</h2>
+      <form id="log-form">
+        <div class="form-row">
+          <div>
+            <label for="log-item">품목 선택 *</label>
+            <select id="log-item" required>
+              <option value="">품목을 선택하세요</option>
+            </select>
+          </div>
+          <div>
+            <label for="log-amount">수량 *</label>
+            <input type="number" id="log-amount" min="1" required />
+          </div>
+          <div>
+            <label for="log-memo">메모</label>
+            <input type="text" id="log-memo" placeholder="선택 입력" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-in" data-type="in">입고 처리</button>
+        <button type="submit" class="btn btn-out" data-type="out">출고 처리</button>
+        <div id="log-form-notice"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>담당자 알림 설정</h2>
+      <p class="page-desc" style="margin-bottom:12px;">재고부족 시 알림을 받을 담당자 이메일입니다. 실제 발송은 배포 후 서버 환경변수(RESEND_API_KEY 등)가 설정되어야 동작합니다.</p>
+      <div class="form-row">
+        <div>
+          <label for="manager-email">담당자 이메일</label>
+          <input type="email" id="manager-email" placeholder="manager@example.com" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="save-manager-email">저장</button>
+      <div id="manager-notice"></div>
+    </div>
+
+    <div class="card">
+      <h2>입출고 이력</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>일시</th>
+              <th>품목</th>
+              <th>구분</th>
+              <th>수량</th>
+              <th>메모</th>
+            </tr>
+          </thead>
+          <tbody id="log-table-body"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="log-empty">입출고 기록이 없습니다.</div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">창고지기 · AI 활용 학습 과제 제출용 서비스</div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
