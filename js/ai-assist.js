@@ -68,7 +68,7 @@ async function onGenerateDraft(e) {
   const timeoutId = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
 
   try {
-    const res = await fetch("/api/ai-draft", {
+    const res = await fetch("/api/ai_draft", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -126,7 +126,7 @@ async function onSendMail() {
   btn.textContent = "발송 중...";
 
   try {
-    const res = await fetch("/api/send-alert", {
+    const res = await fetch("/api/send_alert", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ toEmail, subject, body }),

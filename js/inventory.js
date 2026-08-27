@@ -147,12 +147,12 @@ async function triggerLowStockAlert(item) {
   const body = `${item.name}의 현재 재고가 ${item.qty}개로, 설정된 안전재고(${item.threshold}개) 이하로 떨어졌습니다. 재고 확인 및 구매를 검토해주세요.`;
 
   try {
-    const res = await fetch("/api/send-alert", {
+    const res = await fetch("/api/send_alert", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ toEmail, subject, body }),
     });
-    if (!res.ok) throw new Error("send-alert failed: " + res.status);
+    if (!res.ok) throw new Error("send_alert failed: " + res.status);
     notice.innerHTML += `<div class="notice notice-info">📧 재고부족 알림 메일을 담당자(${escapeHtml(
       toEmail
     )})에게 발송했습니다.</div>`;

@@ -21,7 +21,7 @@
 | 영역 | 기술 |
 |---|---|
 | 프론트엔드 | 순수 HTML / CSS / JavaScript (프레임워크 미사용) |
-| 백엔드 | Vercel Serverless Functions (Python, `api/` 폴더) |
+| 백엔드 | Vercel Functions (Python, Flask - `app.py`) |
 | AI | Google Gemini API (`gemini-2.5-flash`) |
 | 이메일 발송 | Resend API |
 | 데이터 저장 | 브라우저 `localStorage` (품목/입출고 기록, 데모·과제 범위) |
@@ -37,9 +37,9 @@
 │   ├── dashboard.js
 │   ├── inventory.js
 │   └── ai-assist.js
-├── api/
-│   ├── ai-draft.py      # POST /api/ai-draft  - Gemini로 구매요청 메일 초안 생성
-│   └── send-alert.py    # POST /api/send-alert - Resend로 이메일 발송
+├── app.py                 # Flask 앱: 정적 프론트 서빙 + API
+│   ├── POST /api/ai_draft    - Gemini로 구매요청 메일 초안 생성
+│   └── POST /api/send_alert  - Resend로 이메일 발송
 ├── docs/서비스기획서.md
 ├── requirements.txt
 └── .env.example
@@ -84,7 +84,7 @@ API 키는 절대 코드나 README, 스크린샷에 직접 노출하지 않고 �
    git push -u origin main
    ```
 2. [vercel.com](https://vercel.com) 에 로그인 → **Add New Project** → 방금 만든 GitHub 저장소 선택 → Import.
-3. Vercel이 정적 파일과 `api/` 폴더의 Python 함수를 자동으로 인식합니다(별도 빌드 설정 불필요).
+3. Vercel이 `app.py`(Flask)를 Python 함수 엔트리포인트로 인식합니다(별도 빌드 설정 불필요). `app.py`가 API 처리와 정적 프론트엔드 파일 서빙을 함께 담당합니다.
 4. **Environment Variables**에 `GEMINI_API_KEY`, `RESEND_API_KEY`, `ALERT_FROM_EMAIL`을 등록합니다.
 5. **Deploy**를 눌러 배포합니다. 배포가 끝나면 발급된 URL로 접속해 네비게이션 이동, 반응형, AI 기능이 모두 정상 동작하는지 확인합니다.
 6. 문제가 발견되면 코드를 수정 후 다시 `git push` 하면 Vercel이 자동으로 재배포합니다.
