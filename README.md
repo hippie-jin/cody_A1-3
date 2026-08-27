@@ -4,7 +4,7 @@
 
 ## 배포 URL
 
-> (배포 후 이 자리에 Vercel 배포 URL을 기재하세요. 예: `https://changgojigi.vercel.app`)
+**https://cody-a1-3.vercel.app**
 
 ## 서비스 소개
 
