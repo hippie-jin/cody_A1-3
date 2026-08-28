@@ -98,9 +98,9 @@ API 키는 절대 코드나 README, 스크린샷에 직접 노출하지 않고 �
 
 ## 증빙 자료 체크리스트
 
-제출 시 아래 자료를 준비하세요(이 저장소에는 코드만 포함되어 있으며, 스크린샷/대화 로그는 제출자가 직접 캡처합니다).
-
 - [ ] 데스크톱 화면 스크린샷 (대시보드 포함)
+<img width="1088" height="916" alt="스크린샷 2026-08-28 111252" src="https://github.com/user-attachments/assets/ec8c43f9-4f6d-4586-8c11-60963d1a4676" />
 - [ ] 모바일 화면 스크린샷 (개발자도구 반응형 모드 또는 실제 기기)
+<img width="603" height="1311" alt="IMG_0981" src="https://github.com/user-attachments/assets/8a341a0e-964d-4b41-b6f5-3310d70d5772" />
 - [ ] AI 기능 동작 스크린샷 (입력 → AI 초안 생성 결과)
-- [ ] AI 코딩 도구(Claude Code 등) 사용 대화 로그/스크린샷
+<img width="1079" height="785" alt="스크린샷 2026-08-28 111413" src="https://github.com/user-attachments/assets/9de6998f-d470-4c81-95b2-9bb8d9b8425f" />
